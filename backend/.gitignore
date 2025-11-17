@@ -1,0 +1,84 @@
+## Maven / Java
+/target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+## IDEs
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Eclipse
+.settings/
+.project
+.classpath
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Logs and temp files
+*.log
+*.tmp
+*.temp
+
+## Generated sources
+/generated-sources/
+/generated-test-sources/
+
+## Maven wrapper
+/.mvn/wrapper/maven-wrapper.jar
+
+## Spring Boot specific
+# Spring Boot devtools (local restart)
+.spring-boot-devtools.properties
+
+## Environment / secrets
+application.properties
+application-*.properties
+*.env
+.env.local
+
+## Database
+*.db
+*.sql
+
+## Others
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Large file protection
+# Ignore any jar and zip files in target
+**/target/*.jar
+**/target/*.war
+**/target/*.zip
+**/target/*.tar.gz
+
+# Keep other huge artifacts out of git
+**/*.log
+**/*.zip
+**/*.tar.gz
+**/*.7z
+**/*.rar
+
+# Git Large File Storage marker (optional)
+.gitattributes
+
+# Explicitly ignore build artifacts and generated files (from /target/)
+# (these are already covered by /target/ but we list some common ones explicitly)
+/target/demo-*.jar
+/target/demo-*.jar.original
+/target/classes/application.properties
+/target/**/*.properties
+/target/**/pom.properties
+/target/maven-archiver/
+/target/maven-status/
+
