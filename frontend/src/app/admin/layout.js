@@ -20,8 +20,8 @@ export default function AdminLayout({ children }) {
         <div className="container mx-auto px-4 py-4">
           <h2 className="text-2xl font-bold mb-4">Admin Dashboard</h2>
           <nav className="flex gap-6">
-            <Link href="/admin/products" className="hover:text-blue-300">
-              Manage Products
+            <Link href="/admin" className="hover:text-blue-300">
+              Dashboard (Products)
             </Link>
             <Link href="/admin/orders" className="hover:text-blue-300">
               View Orders

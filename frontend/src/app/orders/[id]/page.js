@@ -181,10 +181,7 @@ export default function OrderDetailsPage() {
         </div>
       </div>
 
-      <div style={{ marginTop: '2rem', padding: '1rem', background: '#f3f4f6', borderRadius: '0.375rem', fontSize: '0.875rem', border: '1px solid #d1d5db' }}>
-        <p style={{ fontWeight: '600', marginBottom: '0.5rem', color: '#1a1a1a' }}>API Endpoint:</p>
-        <p style={{ color: '#6b7280' }}>GET /api/orders/{params.id}</p>
-      </div>
+      
     </div>
   );
 }

@@ -111,10 +111,7 @@ export default function AdminOrdersPage() {
         </div>
       )}
 
-      <div className="mt-8 p-4 bg-gray-100 rounded text-sm">
-        <p className="font-semibold mb-2">Test API Endpoint:</p>
-        <p className="text-gray-600">GET /api/orders (Admin view - all orders)</p>
-      </div>
+      
     </div>
   );
 }

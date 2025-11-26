@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Collection;
-import java.util.stream.Collectors;
 
 /**
  * Custom UserDetailsService implementation for Spring Security
@@ -20,10 +19,10 @@ import java.util.stream.Collectors;
  */
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
-    
+
     @Autowired
     private UserRepository userRepository;
-    
+
     /**
      * Load user by username (email in our case)
      * This method is called by Spring Security during authentication
@@ -40,10 +39,10 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .or(() -> userRepository.findByUsername(username))
                 .orElseThrow(() -> new UsernameNotFoundException(
                         "User not found with email or username: " + username));
-        
+
         return buildUserDetails(user);
     }
-    
+
     /**
      * Load user by ID
      * Useful for JWT token validation
@@ -56,10 +55,10 @@ public class CustomUserDetailsService implements UserDetailsService {
     public UserDetails loadUserById(Long id) throws UsernameNotFoundException {
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found with id: " + id));
-        
+
         return buildUserDetails(user);
     }
-    
+
     /**
      * Build Spring Security UserDetails from our User entity
      * 
@@ -67,12 +66,13 @@ public class CustomUserDetailsService implements UserDetailsService {
      * @return UserDetails object
      */
     private UserDetails buildUserDetails(User user) {
-        Collection<GrantedAuthority> authorities = user.getRoles().stream()
-                .map(role -> new SimpleGrantedAuthority("ROLE_" + role.name()))
-                .collect(Collectors.toList());
-        
+        Collection<GrantedAuthority> authorities = new java.util.ArrayList<>();
+        if (user.getRole() != null) {
+            authorities.add(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
+        }
+
         return org.springframework.security.core.userdetails.User.builder()
-                .username(user.getEmail())  // Using email as username for authentication
+                .username(user.getEmail()) // Using email as username for authentication
                 .password(user.getPassword())
                 .authorities(authorities)
                 .accountExpired(false)

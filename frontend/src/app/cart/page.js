@@ -189,13 +189,7 @@ export default function CartPage() {
         </>
       )}
 
-      <div style={{ marginTop: '2rem', padding: '1rem', background: '#f3f4f6', borderRadius: '0.375rem', fontSize: '0.875rem', border: '1px solid #d1d5db' }}>
-        <p style={{ fontWeight: '600', marginBottom: '0.5rem', color: '#1a1a1a' }}>API Endpoints:</p>
-        <p style={{ color: '#6b7280' }}>GET /api/cart</p>
-        <p style={{ color: '#6b7280' }}>PUT /api/cart/update/:itemId</p>
-        <p style={{ color: '#6b7280' }}>DELETE /api/cart/remove/:itemId</p>
-        <p style={{ color: '#6b7280' }}>DELETE /api/cart/clear</p>
-      </div>
+     
     </div>
   );
 }

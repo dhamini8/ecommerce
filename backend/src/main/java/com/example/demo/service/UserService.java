@@ -8,9 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.HashSet;
 import java.util.Optional;
-import java.util.Set;
 
 /**
  * Service layer for User-related business logic
@@ -19,18 +17,18 @@ import java.util.Set;
 @Service
 @Transactional
 public class UserService {
-    
+
     @Autowired
     private UserRepository userRepository;
-    
+
     @Autowired
     private PasswordEncoder passwordEncoder;
-    
+
     /**
      * Register a new user with USER role by default
      * 
-     * @param username the username
-     * @param email the email address
+     * @param username    the username
+     * @param email       the email address
      * @param rawPassword the plain text password (will be hashed)
      * @return the created User entity
      * @throws IllegalArgumentException if email or username already exists
@@ -40,42 +38,40 @@ public class UserService {
         if (userRepository.existsByEmail(email)) {
             throw new IllegalArgumentException("Email already in use: " + email);
         }
-        
+
         // Check if username already exists
         if (userRepository.existsByUsername(username)) {
             throw new IllegalArgumentException("Username already taken: " + username);
         }
-        
+
         // Create new user
         User user = new User();
         user.setUsername(username);
         user.setEmail(email);
         user.setPassword(passwordEncoder.encode(rawPassword));
-        
+
         // Set default role
-        Set<Role> roles = new HashSet<>();
-        roles.add(Role.USER);
-        user.setRoles(roles);
+        user.setRole(Role.USER);
         user.setEnabled(true);
-        
+
         return userRepository.save(user);
     }
-    
+
     /**
      * Register a new admin user
      * 
-     * @param username the username
-     * @param email the email address
+     * @param username    the username
+     * @param email       the email address
      * @param rawPassword the plain text password (will be hashed)
      * @return the created User entity
      * @throws IllegalArgumentException if email or username already exists
      */
     public User registerAdmin(String username, String email, String rawPassword) {
         User user = registerUser(username, email, rawPassword);
-        user.addRole(Role.ADMIN);
+        user.setRole(Role.ADMIN);
         return userRepository.save(user);
     }
-    
+
     /**
      * Find user by email
      * 
@@ -86,7 +82,7 @@ public class UserService {
     public Optional<User> findByEmail(String email) {
         return userRepository.findByEmail(email);
     }
-    
+
     /**
      * Find user by username
      * 
@@ -97,7 +93,7 @@ public class UserService {
     public Optional<User> findByUsername(String username) {
         return userRepository.findByUsername(username);
     }
-    
+
     /**
      * Find user by ID
      * 
@@ -108,7 +104,7 @@ public class UserService {
     public Optional<User> findById(Long id) {
         return userRepository.findById(id);
     }
-    
+
     /**
      * Check if email exists
      * 
@@ -119,7 +115,7 @@ public class UserService {
     public boolean existsByEmail(String email) {
         return userRepository.existsByEmail(email);
     }
-    
+
     /**
      * Check if username exists
      * 
@@ -130,11 +126,11 @@ public class UserService {
     public boolean existsByUsername(String username) {
         return userRepository.existsByUsername(username);
     }
-    
+
     /**
      * Update user password
      * 
-     * @param user the user entity
+     * @param user        the user entity
      * @param newPassword the new password (will be hashed)
      * @return updated user
      */
@@ -142,11 +138,11 @@ public class UserService {
         user.setPassword(passwordEncoder.encode(newPassword));
         return userRepository.save(user);
     }
-    
+
     /**
      * Enable or disable user account
      * 
-     * @param userId the user ID
+     * @param userId  the user ID
      * @param enabled true to enable, false to disable
      * @return updated user
      * @throws IllegalArgumentException if user not found
@@ -157,19 +153,19 @@ public class UserService {
         user.setEnabled(enabled);
         return userRepository.save(user);
     }
-    
+
     /**
      * Add role to user
      * 
      * @param userId the user ID
-     * @param role the role to add
+     * @param role   the role to add
      * @return updated user
      * @throws IllegalArgumentException if user not found
      */
     public User addRoleToUser(Long userId, Role role) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + userId));
-        user.addRole(role);
+        user.setRole(role);
         return userRepository.save(user);
     }
 }

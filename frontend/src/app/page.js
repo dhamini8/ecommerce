@@ -1,12 +1,13 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useState, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { authAPI } from '@/lib/api';
 import { setToken, setUser } from '@/lib/auth';
 
 export default function Home() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [isLogin, setIsLogin] = useState(true);
   const [formData, setFormData] = useState({
     email: '',
@@ -15,6 +16,13 @@ export default function Home() {
   });
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    // Check for session expired error
+    if (searchParams.get('error') === 'session_expired') {
+      setError('Your session has expired. Please login again.');
+    }
+  }, [searchParams]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,7 +36,13 @@ export default function Home() {
           password: formData.password,
         });
         setToken(response.token);
-        setUser(response.user);
+        const userData = {
+          id: response.id,
+          username: response.username,
+          email: response.email,
+          roles: response.roles
+        };
+        setUser(userData);
         // Force a full page reload to update navbar
         window.location.href = '/products';
       } else {
@@ -38,7 +52,13 @@ export default function Home() {
           password: formData.password,
         });
         setToken(response.token);
-        setUser(response.user);
+        const userData = {
+          id: response.id,
+          username: response.username,
+          email: response.email,
+          roles: response.roles
+        };
+        setUser(userData);
         // Force a full page reload to update navbar
         window.location.href = '/products';
       }
@@ -93,13 +113,14 @@ export default function Home() {
 
           <div style={{ marginBottom: '1.5rem' }}>
             <label style={{ display: 'block', fontSize: '0.875rem', fontWeight: '600', color: '#1a1a1a', marginBottom: '0.5rem' }}>
-              Password *
+              Password * {!isLogin && <span style={{ color: '#6b7280', fontWeight: '400' }}>(min 6 characters)</span>}
             </label>
             <input
               type="password"
               value={formData.password}
               onChange={(e) => setFormData({ ...formData, password: e.target.value })}
               style={{ width: '100%' }}
+              minLength={!isLogin ? 6 : undefined}
               required
             />
           </div>
@@ -124,12 +145,6 @@ export default function Home() {
           >
             {isLogin ? "Don't have an account? Register" : 'Already have an account? Login'}
           </button>
-        </div>
-
-        <div style={{ marginTop: '2rem', padding: '1rem', background: '#f3f4f6', borderRadius: '0.375rem', fontSize: '0.875rem', border: '1px solid #d1d5db' }}>
-          <p style={{ fontWeight: '600', marginBottom: '0.5rem', color: '#1a1a1a' }}>API Endpoints:</p>
-          <p style={{ color: '#6b7280' }}>POST /api/auth/login</p>
-          <p style={{ color: '#6b7280' }}>POST /api/auth/register</p>
         </div>
       </div>
     </div>

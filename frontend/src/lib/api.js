@@ -15,9 +15,38 @@ const getAuthToken = () => {
 // Helper function to handle API responses
 const handleResponse = async (response) => {
   if (!response.ok) {
-    const error = await response.text();
-    throw new Error(error || 'API request failed');
+    // Handle 401 Unauthorized - token expired or invalid
+    if (response.status === 401 || response.status === 403) {
+      // Clear invalid token
+      if (typeof window !== 'undefined') {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        // Redirect to home page if not already there
+        if (window.location.pathname !== '/') {
+          window.location.href = '/?error=session_expired';
+        }
+      }
+      throw new Error('Session expired. Please login again.');
+    }
+    
+    // Try to parse error message from response
+    let errorMessage = 'API request failed';
+    try {
+      const contentType = response.headers.get('content-type');
+      if (contentType && contentType.includes('application/json')) {
+        const errorData = await response.json();
+        errorMessage = errorData.message || errorData.error || JSON.stringify(errorData);
+      } else {
+        errorMessage = await response.text();
+      }
+    } catch (e) {
+      // If parsing fails, use default message
+      errorMessage = `Request failed with status ${response.status}`;
+    }
+    
+    throw new Error(errorMessage);
   }
+  
   const contentType = response.headers.get('content-type');
   if (contentType && contentType.includes('application/json')) {
     return response.json();
